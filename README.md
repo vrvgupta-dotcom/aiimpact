@@ -1,25 +1,33 @@
-# CODING AGENTS: READ THIS FIRST
+# The AI and India Trilogy
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+A premium editorial website for **The AI and India Trilogy** by Vikas Gupta — a three-book series examining how artificial intelligence will reshape India's economy, democracy, and social contract.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+Live site: https://vrvgupta-dotcom.github.io/aiimpact/
 
-## What you should do — IMPORTANT
+## Structure
 
-**Read the chat transcripts first.** There are 1 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+Plain, static HTML/CSS/JS — no build step, no framework.
 
-**Read `project/Home.dc.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+```
+index.html          Homepage
+book-one.html        AI and the Indian Economy
+book-two.html        AI and Indian Democracy
+book-three.html       AI and the Indian Social Contract
+css/styles.css       Shared stylesheet (palette, type, components)
+js/main.js           Nav toggle + India-map tab interaction
+assets/              Book cover art
+```
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+## Design source
 
-## About the design files
+This site was implemented from a design exported by Claude Design. The original prototype bundle — the design brief, chat transcript, and `.dc.html` prototypes — is kept for reference in [`design-handoff/`](design-handoff/HANDOFF.md).
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+## Local preview
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+No build step required — serve the directory with any static file server, e.g.:
 
-## Bundle contents
+```
+python3 -m http.server 8080
+```
 
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `AI-India Impact` project files (HTML prototypes, assets, components)
+Then open `http://localhost:8080/`.
