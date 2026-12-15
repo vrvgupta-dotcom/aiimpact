@@ -462,3 +462,4 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy);margin:0;}
 .map-panel__inner + .map-panel__inner{margin-top:28px;}
 .map-panel__inner[hidden] + .map-panel__inner,.map-panel__inner + .map-panel__inner[hidden]{margin-top:0;}
 .map-panel{flex-direction:column;}
+.btn--disabled,.btn--disabled:hover{opacity:.55;cursor:default;pointer-events:none;transform:none;}
