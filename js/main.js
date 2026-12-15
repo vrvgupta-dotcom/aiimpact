@@ -17,43 +17,27 @@ function initNavToggle() {
   });
 }
 
-const MAP_TABS = [
-  {
-    key: 'economy',
-    label: 'ECONOMY',
-    description:
-      'Urban nodes, industrial corridors and labour markets recalibrating around automation, productivity and new work.',
-  },
-  {
-    key: 'democracy',
-    label: 'DEMOCRACY',
-    description:
-      'Institutions, elections and courts absorbing algorithmic tools into the exercise of public power.',
-  },
-  {
-    key: 'social',
-    label: 'SOCIAL CONTRACT',
-    description:
-      'Rural and aspiring India navigating uneven access to opportunity, welfare and inclusion.',
-  },
-];
-
+// The three descriptions live in index.html ([data-map-panel]); this shows the
+// panel for the selected tab and hides the others.
 function initMapTabs() {
   const tabsEl = document.querySelector('[data-map-tabs]');
-  const labelEl = document.querySelector('[data-map-label]');
-  const descEl = document.querySelector('[data-map-desc]');
-  if (!tabsEl || !labelEl || !descEl) return;
+  const panels = Array.from(document.querySelectorAll('[data-map-panel]'));
+  if (!tabsEl || !panels.length) return;
+  const tabs = Array.from(tabsEl.querySelectorAll('.map-tab'));
 
   function render(activeIndex) {
-    tabsEl.querySelectorAll('.map-tab').forEach((btn, i) => {
-      btn.classList.toggle('is-active', i === activeIndex);
+    tabs.forEach((btn, i) => {
+      const active = i === activeIndex;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      btn.tabIndex = active ? 0 : -1;
     });
-    const active = MAP_TABS[activeIndex];
-    labelEl.textContent = active.label;
-    descEl.textContent = active.description;
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== activeIndex;
+    });
   }
 
-  tabsEl.querySelectorAll('.map-tab').forEach((btn, i) => {
+  tabs.forEach((btn, i) => {
     btn.addEventListener('click', () => render(i));
   });
 

@@ -458,3 +458,7 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy);margin:0;}
   .access-split{grid-template-columns:1fr;}
   .access-split__panel{padding:56px 32px;}
 }
+.map-panel__inner[hidden]{display:none;}
+.map-panel__inner + .map-panel__inner{margin-top:28px;}
+.map-panel__inner[hidden] + .map-panel__inner,.map-panel__inner + .map-panel__inner[hidden]{margin-top:0;}
+.map-panel{flex-direction:column;}

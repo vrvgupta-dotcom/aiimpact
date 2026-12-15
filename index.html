@@ -30,7 +30,8 @@
       <a href="#ideas">IDEAS</a>
       <a href="#about">ABOUT</a>
     </div>
-    <a href="#buy" class="btn btn-primary btn--nav site-nav__buy">BUY THE BOOKS</a>
+    <!-- No purchase links exist for this trilogy yet, so this points at the three book pages. TODO(owner): add real store URLs (the book pages currently link only to the amazon.com home page). -->
+    <a href="#trilogy" class="btn btn-primary btn--nav site-nav__buy">BUY THE BOOKS</a>
   </div>
 </nav>
 
@@ -185,16 +186,25 @@
     <h2 class="section-title">ONE COUNTRY.<br>MANY FUTURES.</h2>
     <p class="subhead" style="letter-spacing:0.1em;margin-bottom:56px;">SELECT A DIMENSION OF INDIA'S AI TRANSFORMATION</p>
 
-    <div class="map-tabs" data-map-tabs>
-      <button class="map-tab is-active" type="button">ECONOMY</button>
-      <button class="map-tab" type="button">DEMOCRACY</button>
-      <button class="map-tab" type="button">SOCIAL CONTRACT</button>
+    <div class="map-tabs" data-map-tabs role="tablist" aria-label="Dimensions of India's AI transformation">
+      <button class="map-tab is-active" type="button" role="tab" id="map-tab-economy" aria-controls="map-panel-economy" aria-selected="true">ECONOMY</button>
+      <button class="map-tab" type="button" role="tab" id="map-tab-democracy" aria-controls="map-panel-democracy" aria-selected="false">DEMOCRACY</button>
+      <button class="map-tab" type="button" role="tab" id="map-tab-social" aria-controls="map-panel-social" aria-selected="false">SOCIAL CONTRACT</button>
     </div>
 
+    <!-- All three descriptions are in the HTML; js/main.js shows one at a time. Without JavaScript all three are shown. -->
     <div class="map-panel bg-dots-dark">
-      <div class="map-panel__inner">
-        <div class="map-panel__label" data-map-label>ECONOMY</div>
-        <p class="map-panel__desc" data-map-desc>Urban nodes, industrial corridors and labour markets recalibrating around automation, productivity and new work.</p>
+      <div class="map-panel__inner" data-map-panel id="map-panel-economy" role="tabpanel" aria-labelledby="map-tab-economy">
+        <div class="map-panel__label">ECONOMY</div>
+        <p class="map-panel__desc">Urban nodes, industrial corridors and labour markets recalibrating around automation, productivity and new work.</p>
+      </div>
+      <div class="map-panel__inner" data-map-panel id="map-panel-democracy" role="tabpanel" aria-labelledby="map-tab-democracy">
+        <div class="map-panel__label">DEMOCRACY</div>
+        <p class="map-panel__desc">Institutions, elections and courts absorbing algorithmic tools into the exercise of public power.</p>
+      </div>
+      <div class="map-panel__inner" data-map-panel id="map-panel-social" role="tabpanel" aria-labelledby="map-tab-social">
+        <div class="map-panel__label">SOCIAL CONTRACT</div>
+        <p class="map-panel__desc">Rural and aspiring India navigating uneven access to opportunity, welfare and inclusion.</p>
       </div>
     </div>
   </div>
@@ -248,26 +258,7 @@
       <p class="eyebrow">THE AI AND INDIA JOURNAL</p>
       <h2 class="section-title" style="font-size:clamp(28px,4vw,42px);">IDEAS</h2>
     </div>
-    <div class="article-grid">
-      <div class="article-card">
-        <p class="article-card__cat">ESSAY</p>
-        <h3 class="article-card__title">Physical India, Digital India, AI India</h3>
-        <p class="article-card__excerpt">Tracing the three-stage transition already visible in India&rsquo;s cities, infrastructure and labour markets.</p>
-        <div class="article-card__status">FORTHCOMING</div>
-      </div>
-      <div class="article-card">
-        <p class="article-card__cat">RESEARCH NOTE</p>
-        <h3 class="article-card__title">Who Holds Power When Governance Becomes Algorithmic</h3>
-        <p class="article-card__excerpt">A first look at AI&rsquo;s entry into elections, courts and the machinery of the Indian state.</p>
-        <div class="article-card__status">FORTHCOMING</div>
-      </div>
-      <div class="article-card">
-        <p class="article-card__cat">COMMENTARY</p>
-        <h3 class="article-card__title">The Social Contract Has to Be Rewritten</h3>
-        <p class="article-card__excerpt">Why a technological revolution does not automatically become a social revolution.</p>
-        <div class="article-card__status">FORTHCOMING</div>
-      </div>
-    </div>
+    <p class="lede text-center" style="font-size:clamp(18px,2vw,22px);margin:0;">Essays, research notes and commentary from the trilogy are coming soon.</p>
   </div>
 </section>
 
@@ -275,13 +266,9 @@
 <section class="bg-ivory" style="padding:100px 0;">
   <div class="container container--narrow text-center">
     <p class="eyebrow">MEDIA &amp; SPEAKING</p>
-    <p class="lede" style="font-size:clamp(19px,2.2vw,24px);line-height:1.6;margin:0 0 48px;">
-      Articles, interviews, podcasts and speaking engagements on AI, India, the economy and the Republic — added as the trilogy is published.
+    <p class="lede" style="font-size:clamp(19px,2.2vw,24px);line-height:1.6;margin:0;">
+      Press, speaking and media: <a href="mailto:hello@vikasgupta.world" style="color:var(--navy);border-bottom:1px solid currentColor;">hello@vikasgupta.world</a>
     </p>
-    <div style="display:flex;justify-content:center;gap:48px;flex-wrap:wrap;">
-      <a href="mailto:press@aiandindia.example" class="btn-link" style="color:var(--navy);">MEDIA INQUIRIES</a>
-      <a href="mailto:speaking@aiandindia.example" class="btn-link" style="color:var(--navy);">SPEAKING INQUIRIES</a>
-    </div>
   </div>
 </section>
 
@@ -304,13 +291,13 @@
       INDIA'S AI FUTURE IS NOT PREDETERMINED.<br>IT WILL BE SHAPED BY THE CHOICES WE MAKE.
     </p>
     <div style="display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:56px;font-family:var(--font-label);font-size:14px;letter-spacing:0.1em;color:var(--orange);">
-      <span>THE ECONOMY.</span><span>THE DEMOCRACY.</span><span>THE SOCIAL CONTRACT.</span>
+      <span>THE ECONOMY.</span> <span>THE DEMOCRACY.</span> <span>THE SOCIAL CONTRACT.</span>
     </div>
     <p style="font-family:var(--font-label);font-size:13px;letter-spacing:0.15em;color:rgba(244,240,232,0.7);margin:0 0 4px;">THE AI AND INDIA TRILOGY</p>
     <p class="lede" style="font-size:20px;margin:0 0 48px;">VIKAS GUPTA</p>
     <div class="button-row">
       <a href="#trilogy" class="btn btn-primary">EXPLORE THE TRILOGY</a>
-      <a href="#ideas" class="btn btn-outline-light">FOLLOW THE ARGUMENT</a>
+      <a href="#argument" class="btn btn-outline-light">FOLLOW THE ARGUMENT</a>
     </div>
   </div>
 </section>
