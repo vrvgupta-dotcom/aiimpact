@@ -6,7 +6,7 @@ Website for **The India Vacuum** by Vikas Gupta — three books on AI and India 
 2. **The Missing Letter** — AI and India's Democracy (coming soon)
 3. **The Lone Neighbour** — AI and India's Social Contract (coming soon)
 
-Live site: https://aiimpact.vikasgupta.world/
+Live site: https://indiavacuum.vikasgupta.world/
 
 ## Structure
 
