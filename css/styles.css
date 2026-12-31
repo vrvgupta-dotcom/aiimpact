@@ -1,4 +1,4 @@
-/* THE AI AND INDIA TRILOGY — shared styles
+/* THE INDIA VACUUM — shared styles
    Palette + type from the Claude Design handoff (see /chats/chat1.md). */
 
 :root{
@@ -287,7 +287,7 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy);margin:0;}
 }
 .transition-row .progression__arrow{font-size:16px;}
 
-/* ---------- trilogy book rows ---------- */
+/* ---------- book rows ---------- */
 
 .book-row{
   display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:center;

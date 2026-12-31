@@ -1,4 +1,4 @@
-// THE AI AND INDIA TRILOGY — shared site behaviour
+// THE INDIA VACUUM — shared site behaviour
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavToggle();
