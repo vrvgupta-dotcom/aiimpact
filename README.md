@@ -1,6 +1,6 @@
 # The India Vacuum
 
-Website for **The India Vacuum** by Vikas Gupta — three books on AI and India (formerly published under the working title "The AI and India Trilogy" / "AI Impact"):
+Website for **The India Vacuum** by Vikas Gupta — three books on AI and India:
 
 1. **The Last Liftman** — AI and India's Economy (Kindle and Google Play Books live; Hindi edition: *Aakhiri Liftman*)
 2. **The Missing Letter** — AI and India's Democracy (coming soon)
